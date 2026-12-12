@@ -23,13 +23,12 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - id: pages
-        uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v5
       - run: npm ci
-      # base_path is empty for omoissy.github.io and "/<repo>" for a project page.
+      # User site (omoissy.github.io) is served from the root, so BASE_PATH stays empty.
       - run: npm run build
         env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          BASE_PATH: ""
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

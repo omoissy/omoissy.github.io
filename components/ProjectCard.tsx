@@ -14,7 +14,6 @@ export function ProjectCard({ p, n, fit, }: { p: Project; n?: number; fit?: stri
           {fit && <span className="ml-auto shrink-0 whitespace-nowrap rounded-full bg-teal px-2.5 py-0.5 text-[13px] font-semibold text-white">Fits {fit}</span>}
         </div>
         <h3 className="mt-1 text-[22px] font-bold leading-snug">{p.title}</h3>
-        <p className="mt-0.5 text-[15px] text-muted">{p.context}</p>
         <ul className="mt-3 flex flex-wrap gap-2" aria-label="Stack">
           {p.stack.map((s) => (
             <li key={s} className="rounded bg-tag px-2 py-0.5 font-mono text-[13px] text-tag-ink">{s}</li>

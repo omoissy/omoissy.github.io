@@ -11,7 +11,6 @@ export type Project = {
   id: string;
   category: string;
   title: string;
-  context: string;
   stack: string[];
   summary: string; // one sentence on what it does
   badges: string[]; // 2 or 3 outcome badges
@@ -82,7 +81,7 @@ export const problems = [
 
 export const flagship: Project[] = [
   {
-    id: "headline-ab", roles: ["ds"], category: "Experimentation · public demo", title: "Headline A/B Testing at Scale", context: "Open source",
+    id: "headline-ab", roles: ["ds"], category: "Experimentation · public demo", title: "Headline A/B Testing at Scale",
     stack: ["Python", "SciPy", "statsmodels", "Bayesian"],
     summary: "Frequentist and Bayesian analysis of every Upworthy headline test from 2013 to 2015, with an interactive lab you can run in the browser.",
     badges: ["690 → 230 apparent winners after correction", "6,529 comparisons", "1,825 real experiments"],
@@ -90,7 +89,7 @@ export const flagship: Project[] = [
     visual: "headline", visualAlt: "Diagram: 690 apparent winners narrow to 230 after multiple-comparison correction.",
   },
   {
-    id: "tulcan-anomaly", roles: ["ds"], category: "Industrial anomaly detection", title: "Sensor anomaly detection", context: "Tulcan Energy Resources · 2023 to 2025",
+    id: "tulcan-anomaly", roles: ["ds"], category: "Industrial anomaly detection", title: "Sensor anomaly detection",
     stack: ["Python", "AVEVA PI", "Azure Kubernetes", "FastAPI", "Docker"],
     summary: "Statistical process control on plant-historian sensor readings, deployed on Azure Kubernetes, with an equipment risk score for 1,200+ assets served through FastAPI.",
     badges: ["22% reported cut in unplanned downtime", "12 offshore wells", "50,000+ daily readings"],
@@ -98,7 +97,7 @@ export const flagship: Project[] = [
     visual: "sensor", visualAlt: "Diagram: a sensor signal inside ±3σ control limits with one reading flagged outside the band.",
   },
   {
-    id: "ghd-validation", roles: ["ae"], category: "Data quality", title: "Chemistry data validation engine", context: "GHD · 2026",
+    id: "ghd-validation", roles: ["ae"], category: "Data quality", title: "Chemistry data validation engine",
     stack: ["Python", "SQL", "Azure Blob", "Azure DevOps", "pytest"],
     summary: "Azure Blob ingestion and automated data-quality checks for a team validation engine that codifies the lab's SQL rules as documented Python.",
     badges: ["99.9% match with expert review", "3,499 of 3,503 records", "200+ pytest checks"],
@@ -106,7 +105,7 @@ export const flagship: Project[] = [
     visual: "chemistry", visualAlt: "Diagram: records pass through a rule check; 3,499 of 3,503 match expert review.",
   },
   {
-    id: "ghd-trips", roles: ["ds"], category: "Geospatial analytics", title: "Connected-vehicle trip attribution", context: "GHD · 2026",
+    id: "ghd-trips", roles: ["ds"], category: "Geospatial analytics", title: "Connected-vehicle trip attribution",
     stack: ["Python", "GeoPandas", "DBSCAN", "Spatial joins"],
     summary: "Spatial joins and DBSCAN clustering that tie heavy-vehicle trip endpoints to land parcels, with a 100 m nearest-parcel fallback.",
     badges: ["15% → 50%+ endpoints attributed", "66,543 GPS trips", "All 5 study questions answered"],
@@ -114,7 +113,7 @@ export const flagship: Project[] = [
     visual: "trips", visualAlt: "Diagram: GPS trip endpoints clustered and matched to land parcels within 100 m.",
   },
   {
-    id: "incident-evals", roles: ["ai"], category: "LLM evaluation · public repo", title: "Incident Agent Evals", context: "Open source",
+    id: "incident-evals", roles: ["ai"], category: "LLM evaluation · public repo", title: "Incident Agent Evals",
     stack: ["Python", "pytest", "OpenAI-compatible API", "GitHub Actions"],
     summary: "A regression suite for an incident-triage agent with deterministic graders and a per-PR report that attributes a score change to the prompt, model or tools.",
     badges: ["4/20 → 20/20 incidents passing", "CI gate on every change", "Frozen baseline"],
@@ -122,7 +121,7 @@ export const flagship: Project[] = [
     visual: "evals", visualAlt: "Bar chart: prompt v1 passes 4 of 20 incidents, prompt v2 passes 20 of 20; a CI gate checks every change.",
   },
   {
-    id: "ghd-rag", roles: ["ai"], category: "RAG · LLM evaluation", title: "SOP-grounded RAG assistant", context: "GHD · 2026",
+    id: "ghd-rag", roles: ["ai"], category: "RAG · LLM evaluation", title: "SOP-grounded RAG assistant",
     stack: ["LangChain", "LangGraph", "MCP", "FAISS", "Pydantic"],
     summary: "An assistant that answers from the lab's procedures, calls deterministic validation tools through a custom MCP server and routes low-confidence answers to expert review.",
     badges: ["5-tier LLM evaluation", "4 acceptance tests", "Cited evidence"],
@@ -133,7 +132,7 @@ export const flagship: Project[] = [
 
 export const moreProjects: Project[] = [
   {
-    id: "plantpulse", roles: ["ae"], category: "Analytics engineering", title: "PlantPulse", context: "Open source",
+    id: "plantpulse", roles: ["ae"], category: "Analytics engineering", title: "PlantPulse",
     stack: ["dbt Core", "DuckDB", "MetricFlow", "Elementary", "Streamlit"],
     summary: "Uptime, MTBF and MTTR for a turbofan fleet modeled in dbt, with a Streamlit dashboard and a KPI tool behind an MCP server.",
     badges: ["265,256 engine cycles", "dbt star schema", "MetricFlow metrics"],
@@ -141,7 +140,7 @@ export const moreProjects: Project[] = [
     visual: "plantpulse", visualAlt: "Diagram: a star schema with a fact table of engine cycles joined to dimension tables.",
   },
   {
-    id: "metrics-agent", roles: ["ai"], category: "Semantic layer and agents", title: "Metrics Agent with Generated UI", context: "Open source",
+    id: "metrics-agent", roles: ["ai"], category: "Semantic layer and agents", title: "Metrics Agent with Generated UI",
     stack: ["FastAPI", "React", "dbt", "SLayer", "DuckDB"],
     summary: "A chat app that answers metric questions only through a SLayer query over dbt marts and replies with a generated chart or table.",
     badges: ["20/20 eval questions answered", "SQL rejected", "DuckDB opened read-only"],
@@ -149,7 +148,7 @@ export const moreProjects: Project[] = [
     visual: "metrics", visualAlt: "Diagram: a question goes through the semantic layer and comes back as a chart.",
   },
   {
-    id: "sae-mas", roles: [], category: "LLM interpretability · GWU capstone", title: "SAE-MAS: Multi-Agent LLM Interpretability", context: "GWU capstone · 2026",
+    id: "sae-mas", roles: [], category: "LLM interpretability · capstone", title: "SAE-MAS: Multi-Agent LLM Interpretability",
     stack: ["PyTorch", "Hugging Face", "Gemma 3", "Qwen3", "AWS EC2"],
     summary: "A Solver-Critic multi-agent LLM pipeline on parallel AWS GPU workers, followed by linear probes and causal tests with matched random controls.",
     badges: ["0.84 vs 0.62 balanced accuracy", "101,168 episodes"],
@@ -157,7 +156,7 @@ export const moreProjects: Project[] = [
     visual: "saemas", visualAlt: "Bar chart: probe on hidden states reaches 0.84 balanced accuracy versus 0.62 for text alone.",
   },
   {
-    id: "demand-forecast", roles: [], category: "Forecasting", title: "Demand forecasting", context: "Tulcan Energy Resources · 2023 to 2025",
+    id: "demand-forecast", roles: [], category: "Forecasting", title: "Demand forecasting",
     stack: ["LightGBM", "PySpark", "AWS EMR"],
     summary: "LightGBM forecasts on multi-year supply and inventory data, guiding inventory positioning and procurement.",
     badges: ["18% → 9% backtested weekly MAPE", "PySpark on AWS EMR"],
@@ -165,7 +164,7 @@ export const moreProjects: Project[] = [
     visual: "forecast", visualAlt: "Diagram: weekly MAPE falls from 18% to 9% after the LightGBM forecast.",
   },
   {
-    id: "onboarding-uplift", roles: [], category: "Experimentation · uplift", title: "Onboarding experiment and uplift targeting", context: "GHD · 2026",
+    id: "onboarding-uplift", roles: [], category: "Experimentation · uplift", title: "Onboarding experiment and uplift targeting",
     stack: ["Snowflake", "Amplitude", "Python", "Uplift modeling"],
     summary: "Analysis of a randomized onboarding A/B test, then constrained uplift models that pick which segments to target.",
     badges: ["+6.2% relative lift in 7-day conversion", "210,000 users", "80% of incremental conversions at 40% reach"],
@@ -173,7 +172,7 @@ export const moreProjects: Project[] = [
     visual: "uplift", visualAlt: "Diagram: treatment group conversion 6.2% higher than control.",
   },
   {
-    id: "lakehouse", roles: ["de"], category: "Data engineering", title: "Governed lakehouse for asset data", context: "Tulcan Energy Resources · 2023 to 2025",
+    id: "lakehouse", roles: ["de"], category: "Data engineering", title: "Governed lakehouse for asset data",
     stack: ["Databricks", "PySpark", "Delta Lake", "SAP"],
     summary: "A layered Databricks lakehouse joining SAP, production and equipment data into one master asset model, with quality checks and an exception table.",
     badges: ["1,200+ assets unified", "4 types of quality check"],
@@ -181,7 +180,7 @@ export const moreProjects: Project[] = [
     visual: "lakehouse", visualAlt: "Diagram: raw, transformation and curated layers feeding one master asset table.",
   },
   {
-    id: "failure-prediction", roles: [], category: "Predictive maintenance", title: "Failure prediction in production", context: "GetOil Integrated Services · 2020 to 2023",
+    id: "failure-prediction", roles: [], category: "Predictive maintenance", title: "Failure prediction in production",
     stack: ["Python", "SQL", "Docker", "CI/CD", "Tableau"],
     summary: "Failure-prediction models packaged in Docker and deployed through CI/CD with data checks, drift detection and retraining.",
     badges: ["10+ emerging failure conditions flagged", "20-KPI management view"],
@@ -189,7 +188,7 @@ export const moreProjects: Project[] = [
     visual: "failure", visualAlt: "Diagram: a risk score rising over time and crossing a threshold before failure.",
   },
   {
-    id: "uspto", roles: [], category: "Big data · GWU team project", title: "USPTO Patent Intelligence", context: "GWU team project · 2026",
+    id: "uspto", roles: [], category: "Big data · team project", title: "USPTO Patent Intelligence",
     stack: ["Apache Spark", "Python", "GeoPandas", "Quarto"],
     summary: "My part: the Spark and Python geospatial pipeline, CPC trend analysis, the H01L semiconductor case study and applicant profiling.",
     badges: ["99.1% geocoding success", "493,942 location records", "62.9% of filings in 5 regions"],
@@ -246,6 +245,7 @@ export const about = {
     "I hold an M.S. in Data Science from George Washington University (GPA 3.95) and a B.Eng. in Chemical Engineering from Covenant University.",
   ],
   placeholder: "[Israel: add a personal line here]",
+  education: { label: "Education", entry: "M.S. in Data Science, The George Washington University", detail: "GPA 3.95" },
 };
 
 export const contact = {

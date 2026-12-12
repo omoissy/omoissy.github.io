@@ -50,6 +50,11 @@ export default function Page() {
             <div className="max-w-2xl space-y-4">
               {about.paragraphs.map((t) => <p key={t}>{t}</p>)}
               <p className="rounded-lg border-2 border-dashed border-amber bg-[#fff8ec] px-4 py-3 font-mono text-[15px] text-[#6b4a07]">{about.placeholder}</p>
+              <div className="pt-2">
+                <h3 className="text-[15px] font-semibold uppercase tracking-wide text-muted">{about.education.label}</h3>
+                <p className="mt-1 font-semibold">{about.education.entry}</p>
+                <p className="text-[15px] text-muted">{about.education.detail}</p>
+              </div>
             </div>
           </Section>
         </div>
