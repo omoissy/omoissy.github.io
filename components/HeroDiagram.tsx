@@ -18,7 +18,7 @@ export function HeroDiagram() {
     reduce ? {} : { initial: { opacity: 0, scale: 0.85 }, animate: { opacity: 1, scale: 1 }, transition: { delay, duration: 0.25 } };
 
   return (
-    <svg viewBox="0 0 410 200" className="h-auto w-full" role="img" aria-label="Diagram: sensor readings pass data checks, feed a model, and raise an alert.">
+    <svg viewBox="0 0 410 200" className="hero-diagram h-auto w-full" role="img" aria-label="Diagram: sensor readings pass data checks, feed a model, and raise an alert.">
       {/* connectors */}
       {[0, 1, 2].map((i) => (
         <motion.path key={i} d={`M${nodes[i].x + 30} 90 L${nodes[i + 1].x - 30} 90`} stroke="#e6f5f6" strokeWidth="2" strokeDasharray="0" fill="none" {...draw(0.25 + i * 0.3)} />

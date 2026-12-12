@@ -20,3 +20,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { background: var(--color-paper); color: var(--color-ink); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 2px; border-radius: 4px; }
+
+/* The hero diagram is server-rendered in its pre-animation state. With reduced motion,
+   show it fully drawn right away, before or without JavaScript. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-diagram * { opacity: 1 !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important; transform: none !important; }
+}
