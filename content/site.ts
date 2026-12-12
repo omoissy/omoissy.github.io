@@ -54,7 +54,6 @@ export const hero = {
 
 export const nav = [
   { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
   { label: "Stack", href: "#stack" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
@@ -221,71 +220,13 @@ export const lab = {
   src: "https://omoissy.github.io/headline-ab-testing/",
 };
 
-export const experience = [
-  {
-    id: "exp-ghd",
-    company: "GHD Services Inc.",
-    role: "Data Scientist",
-    dates: "May 2026 to present",
-    bullets: [
-      "Built the Azure Blob pipeline and 200+ pytest data-quality checks for a validation engine deployed through Azure DevOps CI/CD, matching expert review on 99.9% of records.",
-      "Evaluated a randomized A/B test across 210,000 users with Snowflake SQL and Amplitude, measuring a 6.2% relative lift in 7-day conversion with guardrail metrics steady.",
-      "Raised trip-endpoint attribution from 15% to over 50% on 66,543 GPS trips with GeoPandas spatial joins and DBSCAN.",
-      "Developed an SOP-grounded RAG assistant that calls deterministic Python validation tools through a custom MCP server, tested with a five-tier LLM evaluation and 4 acceptance tests.",
-      "Developed a Cox survival model on about 38,000 relay-battery records, estimating remaining useful life for a 10-year reliability outlook.",
-    ],
-  },
-  {
-    id: "exp-tulcan",
-    company: "Tulcan Energy Resources",
-    role: "Data Scientist",
-    dates: "Jun 2023 to Dec 2025",
-    bullets: [
-      "Deployed anomaly detection on Azure Kubernetes over 50,000+ daily sensor readings across 12 offshore wells, supporting a reported 22% cut in unplanned downtime.",
-      "Trained Random Forest and XGBoost models with SHAP explanations, contributing to a 15% reduction in costly physical well testing.",
-      "Built LightGBM demand forecasts with PySpark on AWS EMR, cutting backtested weekly MAPE from 18% to 9%.",
-      "Built a layered Databricks lakehouse on Delta Lake joining SAP, production and equipment data into one governed master asset model.",
-      "Automated production reporting with Python, SQL and Power BI, saving an estimated 28 person-hours per week.",
-    ],
-  },
-  {
-    id: "exp-getoil",
-    company: "GetOil Integrated Services",
-    role: "Field Engineer & Operations Analyst",
-    dates: "Dec 2020 to Jun 2023",
-    bullets: [
-      "Developed failure-prediction models from operational and maintenance data, identifying 10+ emerging equipment-failure conditions.",
-      "Packaged the model in Docker and deployed it through CI/CD with data checks, drift detection and retraining.",
-      "Built Tableau and Power BI dashboards with a 20-KPI management view, and automated reporting that improved inventory-processing efficiency by 50%.",
-    ],
-  },
-  {
-    id: "exp-seplat",
-    company: "Seplat Energy",
-    role: "Data Analytics Intern",
-    dates: "Jan 2018 to Jul 2018",
-    bullets: [
-      "Built ARIMA forecasts for 10 wells to within 9.0% MAPE.",
-      "Automated cleaning and consolidation of daily records in Python, cutting manual preparation by 93%.",
-    ],
-  },
-];
-
-export const education = [
-  { school: "The George Washington University", degree: "M.S. in Data Science", detail: "GPA 3.95 · December 2026" },
-  { school: "Covenant University", degree: "B.Eng. in Chemical Engineering", detail: "2019" },
-];
-
-export const publication =
-  'Co-author, "Evacuation: A Critical Factor in Marginal Field Development, Tulcan Experience", SPE Nigeria NAICE 2025.';
-
 export const stack = [
   { group: "Industrial data and pipelines", items: [
     { label: "AVEVA PI", to: "tulcan-anomaly" }, { label: "Azure Blob", to: "ghd-validation" }, { label: "Databricks", to: "lakehouse" },
     { label: "Delta Lake", to: "lakehouse" }, { label: "PySpark", to: "demand-forecast" }, { label: "SAP", to: "lakehouse" } ] },
   { group: "Models and statistics", items: [
     { label: "Anomaly detection", to: "tulcan-anomaly" }, { label: "LightGBM", to: "demand-forecast" }, { label: "A/B testing", to: "headline-ab" },
-    { label: "Bayesian analysis", to: "headline-ab" }, { label: "Uplift modeling", to: "onboarding-uplift" }, { label: "SHAP", to: "exp-tulcan" }, { label: "Survival analysis (Cox)", to: "exp-ghd" } ] },
+    { label: "Bayesian analysis", to: "headline-ab" }, { label: "Uplift modeling", to: "onboarding-uplift" }, { label: "SHAP" }, { label: "Survival analysis (Cox)" } ] },
   { group: "LLMs and evaluation", items: [
     { label: "RAG", to: "ghd-rag" }, { label: "LangGraph", to: "ghd-rag" }, { label: "MCP", to: "ghd-rag" }, { label: "FAISS", to: "ghd-rag" },
     { label: "LLM evaluation", to: "incident-evals" }, { label: "PyTorch", to: "sae-mas" }, { label: "Hugging Face", to: "sae-mas" } ] },
@@ -296,7 +237,7 @@ export const stack = [
     { label: "Azure DevOps", to: "ghd-validation" }, { label: "pytest", to: "ghd-validation" }, { label: "GitHub Actions", to: "incident-evals" } ] },
   { group: "Analytics engineering and BI", items: [
     { label: "dbt", to: "plantpulse" }, { label: "MetricFlow", to: "plantpulse" }, { label: "DuckDB", to: "plantpulse" },
-    { label: "Streamlit", to: "plantpulse" }, { label: "Snowflake", to: "onboarding-uplift" }, { label: "Tableau", to: "failure-prediction" }, { label: "Power BI", to: "exp-getoil" } ] },
+    { label: "Streamlit", to: "plantpulse" }, { label: "Snowflake", to: "onboarding-uplift" }, { label: "Tableau", to: "failure-prediction" }, { label: "Power BI", to: "failure-prediction" } ] },
 ];
 
 export const about = {

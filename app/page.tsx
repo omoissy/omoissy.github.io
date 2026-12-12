@@ -7,7 +7,7 @@ import { Problems } from "@/components/Problems";
 import { Stack } from "@/components/Stack";
 import { LabEmbed } from "@/components/LabEmbed";
 import { GithubLinks, LensProvider, ProjectGrid, RoleSwitcher } from "@/components/ProjectsView";
-import { about, alsoOnGithub, contact, education, experience, flagship, moreProjects, publication, site } from "@/content/site";
+import { about, alsoOnGithub, contact, flagship, moreProjects, site } from "@/content/site";
 
 export default function Page() {
   return (
@@ -29,36 +29,6 @@ export default function Page() {
             <Problems />
           </Section>
         </div>
-
-        <Section id="experience" title="Experience" intro="Data science roles since 2020, and an M.S. in Data Science finishing December 2026.">
-          <ol className="space-y-10">
-            {experience.map((e) => (
-              <li key={e.company} id={e.id} className="grid scroll-mt-24 gap-2 md:grid-cols-[220px_1fr] md:gap-8">
-                <p className="text-[15px] font-medium text-muted">{e.dates}</p>
-                <div>
-                  <h3 className="text-[20px] font-bold">{e.role} · {e.company}</h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-teal">
-                    {e.bullets.map((b) => <li key={b}>{b}</li>)}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <div className="rounded-xl border border-line bg-card p-6">
-              <h3 className="text-[20px] font-bold">Education</h3>
-              <ul className="mt-3 space-y-3">
-                {education.map((ed) => (
-                  <li key={ed.school}><span className="font-semibold">{ed.degree}</span>, {ed.school}<br /><span className="text-muted">{ed.detail}</span></li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-xl border border-line bg-card p-6">
-              <h3 className="text-[20px] font-bold">Publication</h3>
-              <p className="mt-3">{publication}</p>
-            </div>
-          </div>
-        </Section>
 
         <div className="border-y border-line bg-card">
           <Section id="more" title="More projects" intro="Open-source builds, graduate research and more work from my professional roles.">

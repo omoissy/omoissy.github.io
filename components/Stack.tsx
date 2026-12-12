@@ -9,7 +9,11 @@ export function Stack() {
           <ul className="mt-3 flex flex-wrap gap-2">
             {g.items.map((i) => (
               <li key={i.label}>
-                <a href={"#" + i.to} className="inline-block rounded bg-tag px-2.5 py-1 text-[14px] text-tag-ink hover:bg-teal hover:text-white">{i.label}</a>
+                {i.to ? (
+                  <a href={"#" + i.to} className="inline-block rounded bg-tag px-2.5 py-1 text-[14px] text-tag-ink hover:bg-teal hover:text-white">{i.label}</a>
+                ) : (
+                  <span className="inline-block rounded bg-tag px-2.5 py-1 text-[14px] text-tag-ink">{i.label}</span>
+                )}
               </li>
             ))}
           </ul>
