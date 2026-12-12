@@ -6,6 +6,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { Problems } from "@/components/Problems";
 import { Stack } from "@/components/Stack";
 import { LabEmbed } from "@/components/LabEmbed";
+import { GithubLinks, LensProvider, ProjectGrid, RoleSwitcher } from "@/components/ProjectsView";
 import { about, alsoOnGithub, contact, education, experience, flagship, moreProjects, publication, site } from "@/content/site";
 
 export default function Page() {
@@ -14,13 +15,13 @@ export default function Page() {
       <a href="#work" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:p-2">Skip to work</a>
       <Nav />
       <main>
+        <LensProvider>
         <Hero />
         <ArchStrip />
 
         <Section id="work" title="Systems in production" intro="Systems I built and shipped, led by a public project you can try yourself.">
-          <div className="grid gap-8 md:grid-cols-2">
-            {flagship.map((p, i) => <ProjectCard key={p.id} p={p} n={i + 1} />)}
-          </div>
+          <RoleSwitcher />
+          <ProjectGrid projects={flagship} numbered />
         </Section>
 
         <div className="border-y border-line bg-card">
@@ -61,22 +62,11 @@ export default function Page() {
 
         <div className="border-y border-line bg-card">
           <Section id="more" title="More projects" intro="Open-source builds, graduate research and more work from my professional roles.">
-            <div className="grid gap-8 md:grid-cols-2">
-              {moreProjects.map((p) => <ProjectCard key={p.id} p={p} />)}
-            </div>
+            <ProjectGrid projects={moreProjects} />
             <LabEmbed />
             <div className="mt-8">
               <h3 className="text-[15px] font-semibold uppercase tracking-wide text-muted">Also on GitHub</h3>
-              <ul className="mt-3 grid gap-4 md:grid-cols-2">
-                {alsoOnGithub.map((g) => (
-                  <li key={g.href}>
-                    <a href={g.href} target="_blank" rel="noreferrer" className="block rounded-lg border border-line bg-paper p-4 hover:border-teal">
-                      <span className="font-semibold text-teal">{g.title} ↗</span>
-                      <span className="mt-1 block text-[15px] text-muted">{g.blurb}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <GithubLinks items={alsoOnGithub} />
             </div>
           </Section>
         </div>
@@ -102,6 +92,7 @@ export default function Page() {
             <a href={site.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-teal px-6 py-2.5 font-semibold text-teal hover:bg-tag">LinkedIn</a>
           </div>
         </Section>
+        </LensProvider>
       </main>
       <footer className="border-t border-line py-8 text-center text-[15px] text-muted">© 2026 {site.name}</footer>
     </>

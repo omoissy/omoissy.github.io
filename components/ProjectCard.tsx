@@ -1,9 +1,9 @@
 import type { Project } from "@/content/site";
 import { ProjectVisual } from "./ProjectVisual";
 
-export function ProjectCard({ p, n }: { p: Project; n?: number }) {
+export function ProjectCard({ p, n, fit, }: { p: Project; n?: number; fit?: string }) {
   return (
-    <article id={p.id} className="flex h-full scroll-mt-24 flex-col overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+    <article id={p.id} className={"flex h-full scroll-mt-24 flex-col overflow-hidden rounded-xl border bg-card transition " + (fit ? "border-teal ring-2 ring-teal/40 shadow-md" : "border-line shadow-sm")}>
       <div className="aspect-[16/10] w-full border-b border-line bg-[#f1f5f4]">
         <ProjectVisual id={p.visual} alt={p.visualAlt} />
       </div>
@@ -11,6 +11,7 @@ export function ProjectCard({ p, n }: { p: Project; n?: number }) {
         <div className="flex items-center gap-3">
           {n !== undefined && <span className="font-mono text-[15px] font-bold text-teal">{String(n).padStart(2, "0")}</span>}
           <p className="text-[13px] font-medium uppercase tracking-wide text-muted">{p.category}</p>
+          {fit && <span className="ml-auto shrink-0 whitespace-nowrap rounded-full bg-teal px-2.5 py-0.5 text-[13px] font-semibold text-white">Fits {fit}</span>}
         </div>
         <h3 className="mt-1 text-[22px] font-bold leading-snug">{p.title}</h3>
         <p className="mt-0.5 text-[15px] text-muted">{p.context}</p>
