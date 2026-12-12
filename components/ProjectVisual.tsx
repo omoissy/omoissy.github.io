@@ -48,7 +48,7 @@ const visuals: Record<VisualId, () => React.ReactNode> = {
       <rect x="214" y="40" width="84" height="84" rx="10" fill={T} opacity="0.1" />
       <Label x={256} y={78} size={22} fill={T} weight={700}>99.9%</Label>
       <Label x={256} y={98} size={11} weight={500}>match with</Label>
-      <Label x={256} y={112} size={11} weight={500}>chemist review</Label>
+      <Label x={256} y={112} size={11} weight={500}>expert review</Label>
       <Label x={24} y={180} anchor="start" size={12} weight={500}>3,499 of 3,503 records · 200+ pytest checks</Label>
     </>
   ),

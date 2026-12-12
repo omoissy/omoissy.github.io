@@ -77,11 +77,11 @@ export const flagship: Project[] = [
     context: "GHD · 2026",
     problem: "Lab chemistry results had to be checked against the lab's SQL rules before anyone could use them.",
     did: "Built the Azure Blob ingestion pipeline and 200+ pytest data-quality checks for a team validation engine deployed through Azure DevOps CI/CD, and codified the lab's SQL rules as documented Python.",
-    result: { value: "99.9%", label: "match with chemist review (3,499 of 3,503 records)" },
+    result: { value: "99.9%", label: "match with expert review (3,499 of 3,503 records)" },
     stack: ["Python", "SQL", "Azure Blob", "Azure DevOps", "pytest"],
     links: [],
     visual: "chemistry",
-    visualAlt: "Diagram: records pass through a rule check; 3,499 of 3,503 match chemist review.",
+    visualAlt: "Diagram: records pass through a rule check; 3,499 of 3,503 match expert review.",
   },
   {
     id: "ghd-trips",
@@ -237,7 +237,7 @@ export const experience = [
     role: "Data Scientist",
     dates: "May 2026 to present",
     bullets: [
-      "Built the Azure Blob pipeline and 200+ pytest data-quality checks for a validation engine deployed through Azure DevOps CI/CD, matching chemist review on 99.9% of records.",
+      "Built the Azure Blob pipeline and 200+ pytest data-quality checks for a validation engine deployed through Azure DevOps CI/CD, matching expert review on 99.9% of records.",
       "Evaluated a randomized A/B test across 210,000 users with Snowflake SQL and Amplitude, measuring a 6.2% relative lift in 7-day conversion with guardrail metrics steady.",
       "Raised trip-endpoint attribution from 15% to over 50% on 66,543 GPS trips with GeoPandas spatial joins and DBSCAN.",
       "Developed an SOP-grounded RAG assistant that calls deterministic Python validation tools through a custom MCP server, tested with a five-tier LLM evaluation and 4 acceptance tests.",
