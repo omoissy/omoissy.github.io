@@ -1,31 +1,22 @@
-// All site content lives here. Every figure comes from the current portfolio page
-// or the resume PDF in public/. Do not add numbers that are not in those sources.
+// All site content lives here. Every figure comes from the portfolio page this site
+// replaced or from the CVs. Do not add numbers that are not in those sources.
 
 export type VisualId =
-  | "sensor"
-  | "chemistry"
-  | "trips"
-  | "evals"
-  | "headline"
-  | "plantpulse"
-  | "metrics"
-  | "saemas"
-  | "uspto"
-  | "forecast"
-  | "uplift"
-  | "lakehouse";
+  | "sensor" | "chemistry" | "trips" | "evals" | "headline" | "plantpulse" | "metrics"
+  | "saemas" | "uspto" | "forecast" | "uplift" | "lakehouse" | "rag" | "failure";
 
-export type Link = { label: "Code" | "Demo" | "Team repo"; href: string };
+export type Link = { label: "Code" | "Demo"; href: string };
 
 export type Project = {
   id: string;
+  category: string;
   title: string;
-  context: string; // employer or setting, shown small above the title
-  problem: string; // one line
-  did: string; // what he did
-  result: { value: string; label: string }; // one outcome number
+  context: string;
   stack: string[];
+  summary: string; // one sentence on what it does
+  badges: string[]; // 2 or 3 outcome badges
   links: Link[];
+  note?: string; // shown when there is no public link
   visual: VisualId;
   visualAlt: string;
 };
@@ -34,180 +25,165 @@ export const site = {
   name: "Israel Omoniyi",
   initials: "IO",
   title: "Data Scientist",
-  // Shown on the current page. Remove or replace before publishing if needed.
   email: "israel.omoniyi.ds@gmail.com",
   linkedin: "https://www.linkedin.com/in/omoniyi-israel",
-  github: "https://github.com/omoissy",
-  resumePath: "/resume.pdf",
   description:
-    "Data scientist with 5+ years in data across energy operations and engineering consulting. Models, pipelines and LLM evaluation people rely on.",
+    "Israel Omoniyi, data scientist. Data pipelines, anomaly detection, data validation and LLM evaluation for energy operations and engineering consulting.",
 };
 
 export const hero = {
-  headline: "I turn messy industrial and business data into models and pipelines people rely on.",
-  subline:
-    "5+ years in data across energy operations and engineering consulting. M.S. in Data Science, George Washington University, GPA 3.95.",
-  availability: "Available to start January 2027",
-  diagram: ["Sensors", "Checks", "Model", "Alert"],
+  valueStatement: "I ship data pipelines, anomaly detection and LLM tools that engineers rely on.",
+  chips: [
+    { value: "5+", label: "years in data" },
+    { value: "22%", label: "reported cut in unplanned downtime" },
+    { value: "99.9%", label: "match with expert review" },
+  ],
 };
 
 export const nav = [
   { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
+  { label: "Stack", href: "#stack" },
+  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
+];
+
+// Architecture strip. Every tool named here appears in the CVs or the earlier portfolio page.
+export const architecture = {
+  title: "Architecture · plant and lab data to decisions",
+  columns: [
+    { kind: "Source", nodes: [{ name: "AVEVA PI historian", sub: "sensor readings" }, { name: "SAP", sub: "equipment and maintenance" }, { name: "Lab results", sub: "Azure Blob Storage" }, { name: "Vehicle GPS trips", sub: "client data" }] },
+    { kind: "Transport", nodes: [{ name: "Azure Blob ingestion", sub: "pipeline" }, { name: "Databricks", sub: "PySpark · Delta Lake" }] },
+    { kind: "Models", nodes: [{ name: "Anomaly detection", sub: "SPC ±3σ · Azure Kubernetes" }, { name: "Validation engine", sub: "200+ pytest checks" }, { name: "RAG assistant", sub: "LangGraph · MCP" }] },
+    { kind: "Delivery", nodes: [{ name: "FastAPI service", sub: "Docker" }, { name: "Power BI", sub: "dashboards" }, { name: "Azure DevOps", sub: "CI/CD" }] },
+  ],
+  caption: "The shape of the systems below: plant and lab data in, three checked models, results delivered as APIs and dashboards.",
+};
+
+export const problems = [
+  { title: "Data pipelines", line: "Azure Blob ingestion for a validation engine, and a layered Databricks lakehouse unifying 1,200+ assets.", to: "lakehouse" },
+  { title: "Anomaly detection", line: "±3σ process control on 50,000+ daily sensor readings across 12 offshore wells.", to: "tulcan-anomaly" },
+  { title: "Data quality", line: "200+ pytest checks, plus completeness, uniqueness, validity and referential-integrity rules with an exception table.", to: "ghd-validation" },
+  { title: "LLM evaluation", line: "Incident Agent Evals went from 4/20 to 20/20 behind a CI gate.", to: "incident-evals" },
+  { title: "RAG", line: "An SOP-grounded assistant that returns cited evidence and routes low-confidence answers to expert review.", to: "ghd-rag" },
+  { title: "GIS and spatial", line: "GeoPandas joins and DBSCAN lifted trip attribution from 15% to 50%+ on 66,543 trips.", to: "ghd-trips" },
 ];
 
 export const flagship: Project[] = [
   {
-    id: "tulcan-anomaly",
-    title: "Sensor anomaly detection",
-    context: "Tulcan Energy Resources · 2023 to 2025",
-    problem: "Equipment faults on 12 offshore wells were costing production as unplanned downtime.",
-    did: "Applied ±3σ statistical process control to 50,000+ daily sensor readings from the AVEVA PI historian, deployed on Azure Kubernetes, alongside an equipment risk score for 1,200+ assets served through a Dockerized FastAPI service.",
-    result: { value: "22%", label: "reported cut in unplanned downtime across 12 offshore wells" },
+    id: "headline-ab", category: "Experimentation · public demo", title: "Headline A/B Testing at Scale", context: "Open source",
+    stack: ["Python", "SciPy", "statsmodels", "Bayesian"],
+    summary: "Frequentist and Bayesian analysis of every Upworthy headline test from 2013 to 2015, with an interactive lab you can run in the browser.",
+    badges: ["690 → 230 apparent winners after correction", "6,529 comparisons", "1,825 real experiments"],
+    links: [{ label: "Code", href: "https://github.com/omoissy/headline-ab-testing" }, { label: "Demo", href: "https://omoissy.github.io/headline-ab-testing/" }],
+    visual: "headline", visualAlt: "Diagram: 690 apparent winners narrow to 230 after multiple-comparison correction.",
+  },
+  {
+    id: "tulcan-anomaly", category: "Industrial anomaly detection", title: "Sensor anomaly detection", context: "Tulcan Energy Resources · 2023 to 2025",
     stack: ["Python", "AVEVA PI", "Azure Kubernetes", "FastAPI", "Docker"],
-    links: [],
-    visual: "sensor",
-    visualAlt: "Diagram: a sensor signal inside ±3σ control limits with one reading flagged outside the band.",
+    summary: "Statistical process control on plant-historian sensor readings, deployed on Azure Kubernetes, with an equipment risk score for 1,200+ assets served through FastAPI.",
+    badges: ["22% reported cut in unplanned downtime", "12 offshore wells", "50,000+ daily readings"],
+    links: [], note: "Professional work, no public code",
+    visual: "sensor", visualAlt: "Diagram: a sensor signal inside ±3σ control limits with one reading flagged outside the band.",
   },
   {
-    id: "ghd-validation",
-    title: "Chemistry data validation engine",
-    context: "GHD · 2026",
-    problem: "Lab chemistry results had to be checked against the lab's SQL rules before anyone could use them.",
-    did: "Built the Azure Blob ingestion pipeline and 200+ pytest data-quality checks for a team validation engine deployed through Azure DevOps CI/CD, and codified the lab's SQL rules as documented Python.",
-    result: { value: "99.9%", label: "match with expert review (3,499 of 3,503 records)" },
+    id: "ghd-validation", category: "Data quality", title: "Chemistry data validation engine", context: "GHD · 2026",
     stack: ["Python", "SQL", "Azure Blob", "Azure DevOps", "pytest"],
-    links: [],
-    visual: "chemistry",
-    visualAlt: "Diagram: records pass through a rule check; 3,499 of 3,503 match expert review.",
+    summary: "Azure Blob ingestion and automated data-quality checks for a team validation engine that codifies the lab's SQL rules as documented Python.",
+    badges: ["99.9% match with expert review", "3,499 of 3,503 records", "200+ pytest checks"],
+    links: [], note: "Professional work, no public code",
+    visual: "chemistry", visualAlt: "Diagram: records pass through a rule check; 3,499 of 3,503 match expert review.",
   },
   {
-    id: "ghd-trips",
-    title: "Connected-vehicle trip attribution",
-    context: "GHD · 2026",
-    problem: "Most heavy-vehicle GPS trip endpoints could not be tied to a land parcel, so the client's study questions stayed open.",
-    did: "Ran GeoPandas spatial joins and DBSCAN clustering on 66,543 heavy-vehicle GPS trips, with a 100 m nearest-parcel fallback, and answered all five of the client's study questions.",
-    result: { value: "15% → 50%+", label: "trip endpoints attributed to land parcels, across 66,543 trips" },
+    id: "ghd-trips", category: "Geospatial analytics", title: "Connected-vehicle trip attribution", context: "GHD · 2026",
     stack: ["Python", "GeoPandas", "DBSCAN", "Spatial joins"],
-    links: [],
-    visual: "trips",
-    visualAlt: "Diagram: GPS trip endpoints clustered and matched to land parcels within 100 m.",
+    summary: "Spatial joins and DBSCAN clustering that tie heavy-vehicle trip endpoints to land parcels, with a 100 m nearest-parcel fallback.",
+    badges: ["15% → 50%+ endpoints attributed", "66,543 GPS trips", "All 5 study questions answered"],
+    links: [], note: "Professional work, no public code",
+    visual: "trips", visualAlt: "Diagram: GPS trip endpoints clustered and matched to land parcels within 100 m.",
   },
   {
-    id: "incident-evals",
-    title: "Incident Agent Evals",
-    context: "Open source · LLM evaluation",
-    problem: "Prompt or model changes to an incident-triage agent could quietly break it, with no test to catch it.",
-    did: "Built a regression suite with synthetic incidents, deterministic graders, a frozen baseline and a per-PR report that attributes a score change to the prompt, model or tools, enforced as a CI gate.",
-    result: { value: "4/20 → 20/20", label: "incidents passing, prompt v1 to v2, enforced as a CI gate" },
+    id: "incident-evals", category: "LLM evaluation · public repo", title: "Incident Agent Evals", context: "Open source",
     stack: ["Python", "pytest", "OpenAI-compatible API", "GitHub Actions"],
+    summary: "A regression suite for an incident-triage agent with deterministic graders and a per-PR report that attributes a score change to the prompt, model or tools.",
+    badges: ["4/20 → 20/20 incidents passing", "CI gate on every change", "Frozen baseline"],
     links: [{ label: "Code", href: "https://github.com/omoissy/incident-agent-evals" }],
-    visual: "evals",
-    visualAlt: "Bar chart: prompt v1 passes 4 of 20 incidents, prompt v2 passes 20 of 20; a CI gate checks every change.",
+    visual: "evals", visualAlt: "Bar chart: prompt v1 passes 4 of 20 incidents, prompt v2 passes 20 of 20; a CI gate checks every change.",
+  },
+  {
+    id: "ghd-rag", category: "RAG · LLM evaluation", title: "SOP-grounded RAG assistant", context: "GHD · 2026",
+    stack: ["LangChain", "LangGraph", "MCP", "FAISS", "Pydantic"],
+    summary: "An assistant that answers from the lab's procedures, calls deterministic validation tools through a custom MCP server and routes low-confidence answers to expert review.",
+    badges: ["5-tier LLM evaluation", "4 acceptance tests", "Cited evidence"],
+    links: [], note: "Professional work, no public code",
+    visual: "rag", visualAlt: "Diagram: a question retrieves procedure passages, a validation tool checks the answer, and low confidence goes to expert review.",
   },
 ];
 
 export const moreProjects: Project[] = [
   {
-    id: "headline-ab",
-    title: "Headline A/B Testing at Scale",
-    context: "Open source · Experimentation",
-    problem: "Many 'winning' headlines in real A/B tests are noise once you test thousands at once.",
-    did: "Frequentist and Bayesian analysis of every Upworthy headline test from 2013 to 2015: power, sample-ratio checks, peeking simulations and winner's-curse shrinkage, with an interactive lab.",
-    result: { value: "690 → 230", label: "apparent winners left after correction, across 6,529 comparisons in 1,825 experiments" },
-    stack: ["Python", "SciPy", "statsmodels", "Bayesian"],
-    links: [
-      { label: "Code", href: "https://github.com/omoissy/headline-ab-testing" },
-      { label: "Demo", href: "https://omoissy.github.io/headline-ab-testing/" },
-    ],
-    visual: "headline",
-    visualAlt: "Diagram: 690 apparent winners narrow to 230 after multiple-comparison correction.",
-  },
-  {
-    id: "plantpulse",
-    title: "PlantPulse",
-    context: "Open source · Analytics engineering",
-    problem: "Fleet uptime, MTBF and MTTR need one governed definition that dashboards and tools read the same way.",
-    did: "Modeled NASA C-MAPSS turbofan data into a dbt star schema with MetricFlow metrics, snapshots, data monitoring, a Streamlit dashboard and a KPI tool behind an MCP server.",
-    result: { value: "265,256", label: "engine cycles modeled into a dbt star schema" },
+    id: "plantpulse", category: "Analytics engineering", title: "PlantPulse", context: "Open source",
     stack: ["dbt Core", "DuckDB", "MetricFlow", "Elementary", "Streamlit"],
+    summary: "Uptime, MTBF and MTTR for a turbofan fleet modeled in dbt, with a Streamlit dashboard and a KPI tool behind an MCP server.",
+    badges: ["265,256 engine cycles", "dbt star schema", "MetricFlow metrics"],
     links: [{ label: "Code", href: "https://github.com/omoissy/plantpulse" }],
-    visual: "plantpulse",
-    visualAlt: "Diagram: a star schema with a fact table of engine cycles joined to dimension tables.",
+    visual: "plantpulse", visualAlt: "Diagram: a star schema with a fact table of engine cycles joined to dimension tables.",
   },
   {
-    id: "metrics-agent",
-    title: "Metrics Agent with Generated UI",
-    context: "Open source · Semantic layer and agents",
-    problem: "Chat assistants that write their own SQL give different answers to the same metric question.",
-    did: "Built a chat app that answers metric questions only through a SLayer query over dbt marts and replies with a generated chart or table. SQL is rejected and DuckDB is opened read-only.",
-    result: { value: "20/20", label: "eval questions answered through the governed semantic layer" },
+    id: "metrics-agent", category: "Semantic layer and agents", title: "Metrics Agent with Generated UI", context: "Open source",
     stack: ["FastAPI", "React", "dbt", "SLayer", "DuckDB"],
+    summary: "A chat app that answers metric questions only through a SLayer query over dbt marts and replies with a generated chart or table.",
+    badges: ["20/20 eval questions answered", "SQL rejected", "DuckDB opened read-only"],
     links: [{ label: "Code", href: "https://github.com/omoissy/metrics-agent-genui" }],
-    visual: "metrics",
-    visualAlt: "Diagram: a question goes through the semantic layer and comes back as a chart.",
+    visual: "metrics", visualAlt: "Diagram: a question goes through the semantic layer and comes back as a chart.",
   },
   {
-    id: "sae-mas",
-    title: "SAE-MAS: Multi-Agent LLM Interpretability",
-    context: "GWU capstone · 2026",
-    problem: "Can you tell from a model's hidden states whether it will take a critic's feedback?",
-    did: "Built a Solver-Critic multi-agent LLM pipeline on parallel AWS GPU workers that produced a 101,168-episode dataset, then ran linear probes and causal tests with matched random controls.",
-    result: { value: "0.84", label: "balanced accuracy from hidden states, against 0.62 from text alone" },
+    id: "sae-mas", category: "LLM interpretability · GWU capstone", title: "SAE-MAS: Multi-Agent LLM Interpretability", context: "GWU capstone · 2026",
     stack: ["PyTorch", "Hugging Face", "Gemma 3", "Qwen3", "AWS EC2"],
-    links: [], // No link of any kind on this entry.
-    visual: "saemas",
-    visualAlt: "Bar chart: probe on hidden states reaches 0.84 balanced accuracy versus 0.62 for text alone.",
+    summary: "A Solver-Critic multi-agent LLM pipeline on parallel AWS GPU workers, followed by linear probes and causal tests with matched random controls.",
+    badges: ["0.84 vs 0.62 balanced accuracy", "101,168 episodes"],
+    links: [], note: "Research in progress",
+    visual: "saemas", visualAlt: "Bar chart: probe on hidden states reaches 0.84 balanced accuracy versus 0.62 for text alone.",
   },
   {
-    id: "demand-forecast",
-    title: "Demand forecasting",
-    context: "Tulcan Energy Resources · 2023 to 2025",
-    problem: "Inventory positioning and procurement planning needed more accurate weekly demand forecasts.",
-    did: "Built LightGBM forecasts on multi-year supply and inventory data with PySpark on AWS EMR.",
-    result: { value: "18% → 9%", label: "backtested weekly MAPE" },
+    id: "demand-forecast", category: "Forecasting", title: "Demand forecasting", context: "Tulcan Energy Resources · 2023 to 2025",
     stack: ["LightGBM", "PySpark", "AWS EMR"],
-    links: [],
-    visual: "forecast",
-    visualAlt: "Diagram: weekly MAPE falls from 18% to 9% after the LightGBM forecast.",
+    summary: "LightGBM forecasts on multi-year supply and inventory data, guiding inventory positioning and procurement.",
+    badges: ["18% → 9% backtested weekly MAPE", "PySpark on AWS EMR"],
+    links: [], note: "Professional work, no public code",
+    visual: "forecast", visualAlt: "Diagram: weekly MAPE falls from 18% to 9% after the LightGBM forecast.",
   },
   {
-    id: "onboarding-uplift",
-    title: "Onboarding experiment and uplift targeting",
-    context: "GHD · 2026",
-    problem: "Did a new onboarding flow actually lift conversion, and who should get the promotion?",
-    did: "Analyzed a randomized A/B test with Snowflake SQL and Amplitude, then built constrained uplift models; persuadable segments kept 80% of incremental conversions at 40% reach.",
-    result: { value: "+6.2%", label: "relative lift in 7-day conversion across 210,000 users" },
+    id: "onboarding-uplift", category: "Experimentation · uplift", title: "Onboarding experiment and uplift targeting", context: "GHD · 2026",
     stack: ["Snowflake", "Amplitude", "Python", "Uplift modeling"],
-    links: [],
-    visual: "uplift",
-    visualAlt: "Diagram: treatment group conversion 6.2% higher than control.",
+    summary: "Analysis of a randomized onboarding A/B test, then constrained uplift models that pick which segments to target.",
+    badges: ["+6.2% relative lift in 7-day conversion", "210,000 users", "80% of incremental conversions at 40% reach"],
+    links: [], note: "Professional work, no public code",
+    visual: "uplift", visualAlt: "Diagram: treatment group conversion 6.2% higher than control.",
   },
   {
-    id: "lakehouse",
-    title: "Governed lakehouse for asset data",
-    context: "Tulcan Energy Resources · 2023 to 2025",
-    problem: "SAP, production and equipment data lived in separate systems with no single asset record.",
-    did: "Built a layered Databricks lakehouse in PySpark and Spark SQL on Delta Lake, with completeness, uniqueness, validity and referential-integrity checks and an exception table.",
-    result: { value: "1,200+", label: "assets unified into one governed master data model" },
+    id: "lakehouse", category: "Data engineering", title: "Governed lakehouse for asset data", context: "Tulcan Energy Resources · 2023 to 2025",
     stack: ["Databricks", "PySpark", "Delta Lake", "SAP"],
-    links: [],
-    visual: "lakehouse",
-    visualAlt: "Diagram: raw, transformation and curated layers feeding one master asset table.",
+    summary: "A layered Databricks lakehouse joining SAP, production and equipment data into one master asset model, with quality checks and an exception table.",
+    badges: ["1,200+ assets unified", "4 types of quality check"],
+    links: [], note: "Professional work, no public code",
+    visual: "lakehouse", visualAlt: "Diagram: raw, transformation and curated layers feeding one master asset table.",
   },
   {
-    id: "uspto",
-    title: "USPTO Patent Intelligence",
-    context: "GWU team project · 2026",
-    problem: "Where is semiconductor patenting concentrated, and who files it?",
-    did: "My part: the Spark and Python geospatial pipeline, CPC trend analysis, the H01L semiconductor case study and applicant profiling.",
-    result: { value: "99.1%", label: "geocoding success on 493,942 patent location records" },
+    id: "failure-prediction", category: "Predictive maintenance", title: "Failure prediction in production", context: "GetOil Integrated Services · 2020 to 2023",
+    stack: ["Python", "SQL", "Docker", "CI/CD", "Tableau"],
+    summary: "Failure-prediction models packaged in Docker and deployed through CI/CD with data checks, drift detection and retraining.",
+    badges: ["10+ emerging failure conditions flagged", "20-KPI management view"],
+    links: [], note: "Professional work, no public code",
+    visual: "failure", visualAlt: "Diagram: a risk score rising over time and crossing a threshold before failure.",
+  },
+  {
+    id: "uspto", category: "Big data · GWU team project", title: "USPTO Patent Intelligence", context: "GWU team project · 2026",
     stack: ["Apache Spark", "Python", "GeoPandas", "Quarto"],
-    links: [],
-    visual: "uspto",
-    visualAlt: "Diagram: patent locations geocoded onto a map with regional clusters.",
+    summary: "My part: the Spark and Python geospatial pipeline, CPC trend analysis, the H01L semiconductor case study and applicant profiling.",
+    badges: ["99.1% geocoding success", "493,942 location records", "62.9% of filings in 5 regions"],
+    links: [], note: "Team project",
+    visual: "uspto", visualAlt: "Diagram: patent locations geocoded onto a map with regional clusters.",
   },
 ];
 
@@ -233,6 +209,7 @@ export const lab = {
 
 export const experience = [
   {
+    id: "exp-ghd",
     company: "GHD Services Inc.",
     role: "Data Scientist",
     dates: "May 2026 to present",
@@ -245,6 +222,7 @@ export const experience = [
     ],
   },
   {
+    id: "exp-tulcan",
     company: "Tulcan Energy Resources",
     role: "Data Scientist",
     dates: "Jun 2023 to Dec 2025",
@@ -257,6 +235,7 @@ export const experience = [
     ],
   },
   {
+    id: "exp-getoil",
     company: "GetOil Integrated Services",
     role: "Field Engineer & Operations Analyst",
     dates: "Dec 2020 to Jun 2023",
@@ -267,6 +246,7 @@ export const experience = [
     ],
   },
   {
+    id: "exp-seplat",
     company: "Seplat Energy",
     role: "Data Analytics Intern",
     dates: "Jan 2018 to Jul 2018",
@@ -285,34 +265,35 @@ export const education = [
 export const publication =
   'Co-author, "Evacuation: A Critical Factor in Marginal Field Development, Tulcan Experience", SPE Nigeria NAICE 2025.';
 
-export const skills = [
-  {
-    group: "Machine learning and statistics",
-    items: ["Python", "scikit-learn", "XGBoost", "LightGBM", "Time series forecasting", "Survival analysis (Cox)", "Anomaly detection", "SHAP", "A/B testing", "Uplift modeling", "Bayesian analysis", "Pyomo MILP"],
-  },
-  {
-    group: "Data engineering",
-    items: ["SQL", "PySpark", "Spark SQL", "Databricks", "Delta Lake", "Airflow", "Kafka", "Postgres", "Data-quality testing", "Source-to-target reconciliation"],
-  },
-  {
-    group: "Analytics engineering and BI",
-    items: ["dbt", "MetricFlow", "Snowflake", "DuckDB", "Star schemas", "Power BI (DAX)", "Tableau", "Streamlit", "Amplitude", "GeoPandas"],
-  },
-  {
-    group: "LLMs and agents",
-    items: ["RAG", "LangChain", "LangGraph", "MCP servers", "LLM evaluation", "FAISS", "PyTorch", "Hugging Face", "LoRA fine-tuning", "Amazon Bedrock"],
-  },
-  {
-    group: "Cloud and delivery",
-    items: ["Azure (Blob, Synapse, DevOps)", "AWS (S3, EC2, EMR, Lambda)", "GCP (BigQuery)", "FastAPI", "Docker", "GitHub Actions", "pytest"],
-  },
-  {
-    group: "Industrial data",
-    items: ["AVEVA (OSIsoft) PI historian", "PI AF", "PI Vision", "SCADA", "SAP equipment and maintenance data"],
-  },
+export const stack = [
+  { group: "Industrial data and pipelines", items: [
+    { label: "AVEVA PI", to: "tulcan-anomaly" }, { label: "Azure Blob", to: "ghd-validation" }, { label: "Databricks", to: "lakehouse" },
+    { label: "Delta Lake", to: "lakehouse" }, { label: "PySpark", to: "demand-forecast" }, { label: "SAP", to: "lakehouse" } ] },
+  { group: "Models and statistics", items: [
+    { label: "Anomaly detection", to: "tulcan-anomaly" }, { label: "LightGBM", to: "demand-forecast" }, { label: "A/B testing", to: "headline-ab" },
+    { label: "Bayesian analysis", to: "headline-ab" }, { label: "Uplift modeling", to: "onboarding-uplift" }, { label: "SHAP", to: "exp-tulcan" }, { label: "Survival analysis (Cox)", to: "exp-ghd" } ] },
+  { group: "LLMs and evaluation", items: [
+    { label: "RAG", to: "ghd-rag" }, { label: "LangGraph", to: "ghd-rag" }, { label: "MCP", to: "ghd-rag" }, { label: "FAISS", to: "ghd-rag" },
+    { label: "LLM evaluation", to: "incident-evals" }, { label: "PyTorch", to: "sae-mas" }, { label: "Hugging Face", to: "sae-mas" } ] },
+  { group: "Spatial", items: [
+    { label: "GeoPandas", to: "ghd-trips" }, { label: "DBSCAN", to: "ghd-trips" }, { label: "Spatial joins", to: "ghd-trips" } ] },
+  { group: "Delivery and quality", items: [
+    { label: "FastAPI", to: "tulcan-anomaly" }, { label: "Docker", to: "tulcan-anomaly" }, { label: "Azure Kubernetes", to: "tulcan-anomaly" },
+    { label: "Azure DevOps", to: "ghd-validation" }, { label: "pytest", to: "ghd-validation" }, { label: "GitHub Actions", to: "incident-evals" } ] },
+  { group: "Analytics engineering and BI", items: [
+    { label: "dbt", to: "plantpulse" }, { label: "MetricFlow", to: "plantpulse" }, { label: "DuckDB", to: "plantpulse" },
+    { label: "Streamlit", to: "plantpulse" }, { label: "Snowflake", to: "onboarding-uplift" }, { label: "Tableau", to: "failure-prediction" }, { label: "Power BI", to: "exp-getoil" } ] },
 ];
 
+export const about = {
+  paragraphs: [
+    "I'm a data scientist with 5+ years across energy operations and engineering consulting. I build data pipelines, anomaly detection, validation engines and LLM tools for the engineers and lab teams who use them.",
+    "I hold an M.S. in Data Science from George Washington University (GPA 3.95) and a B.Eng. in Chemical Engineering from Covenant University.",
+  ],
+  placeholder: "[Israel: add a personal line here]",
+};
+
 export const contact = {
-  heading: "Let's talk",
-  blurb: "Hiring for data science, data engineering, analytics engineering or AI engineering? Email is the fastest way to reach me.",
+  heading: "Contact",
+  blurb: "Email or LinkedIn is the fastest way to reach me.",
 };

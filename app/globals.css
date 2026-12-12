@@ -24,5 +24,7 @@ body { background: var(--color-paper); color: var(--color-ink); font-size: 17px;
 /* The hero diagram is server-rendered in its pre-animation state. With reduced motion,
    show it fully drawn right away, before or without JavaScript. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-diagram * { opacity: 1 !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important; transform: none !important; }
+  .arch * { opacity: 1 !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important; transform: none !important; }
 }
+
+.grid-bg { background-color: #f4f7f6; background-image: linear-gradient(#e3eae8 1px, transparent 1px), linear-gradient(90deg, #e3eae8 1px, transparent 1px); background-size: 44px 44px; }

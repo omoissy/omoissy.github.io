@@ -169,6 +169,36 @@ const visuals: Record<VisualId, () => React.ReactNode> = {
       <Label x={160} y={194} size={11} weight={600} fill={T}>1,200+ assets · Delta Lake</Label>
     </>
   ),
+  rag: () => (
+    <>
+      <rect x="16" y="30" width="80" height="40" rx="8" fill="#fff" stroke={L} />
+      <Label x={56} y={54} size={12} weight={600}>question</Label>
+      <rect x="120" y="22" width="90" height="56" rx="8" fill={T} opacity="0.14" stroke={T} />
+      <Label x={165} y={46} size={12} weight={700}>retrieve</Label>
+      <Label x={165} y={62} size={11} weight={500}>SOP passages</Label>
+      <rect x="230" y="30" width="76" height="40" rx="8" fill="#fff" stroke={L} />
+      <Label x={268} y={54} size={12} weight={600}>answer</Label>
+      <path d="M96 50 h22 M210 50 h18" stroke={INK} strokeWidth="1.5" />
+      <rect x="120" y="100" width="90" height="36" rx="8" fill="#fff" stroke={T} />
+      <Label x={165} y={123} size={11} weight={600}>validation tools</Label>
+      <path d="M165 78 v20" stroke={INK} strokeWidth="1.5" strokeDasharray="3 3" />
+      <rect x="230" y="100" width="76" height="36" rx="8" fill={A} opacity="0.18" stroke={A} />
+      <Label x={268} y={123} size={11} weight={600}>expert review</Label>
+      <path d="M210 118 h18" stroke={INK} strokeWidth="1.5" />
+      <Label x={20} y={170} anchor="start" size={12} weight={500}>5-tier evaluation · 4 acceptance tests</Label>
+    </>
+  ),
+  failure: () => (
+    <>
+      <line x1="24" y1="150" x2="300" y2="150" stroke={L} />
+      <line x1="24" y1="70" x2="300" y2="70" stroke={A} strokeDasharray="5 4" />
+      <Label x={298} y={62} anchor="end" size={11} weight={500} fill="#8a5207">alert threshold</Label>
+      <polyline fill="none" stroke={T} strokeWidth="2.5" points="24,138 70,132 110,136 150,120 190,104 230,84 270,56" />
+      <circle cx="230" cy="84" r="6" fill={A} />
+      <Label x={230} y={110} size={11} weight={600}>flag early</Label>
+      <Label x={24} y={178} anchor="start" size={12} weight={500}>10+ failure conditions flagged</Label>
+    </>
+  ),
   uspto: () => (
     <>
       <rect x="20" y="20" width="280" height="140" rx="8" fill="#fff" stroke={L} />
