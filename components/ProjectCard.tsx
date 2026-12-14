@@ -1,11 +1,12 @@
 import type { Project } from "@/content/site";
 import { ProjectVisual } from "./ProjectVisual";
+import { VisualReveal } from "./VisualReveal";
 
 export function ProjectCard({ p, n, fit, }: { p: Project; n?: number; fit?: string }) {
   return (
-    <article id={p.id} className={"flex h-full scroll-mt-24 flex-col overflow-hidden rounded-xl border bg-card transition " + (fit ? "border-teal ring-2 ring-teal/40 shadow-md" : "border-line shadow-sm")}>
+    <article id={p.id} className={"card-lift flex h-full scroll-mt-24 flex-col overflow-hidden rounded-xl border bg-card " + (fit ? "border-teal ring-2 ring-teal/40 shadow-md" : "border-line shadow-sm")}>
       <div className="aspect-[16/10] w-full border-b border-line bg-[#f1f5f4]">
-        <ProjectVisual id={p.visual} alt={p.visualAlt} />
+        <VisualReveal><ProjectVisual id={p.visual} alt={p.visualAlt} /></VisualReveal>
       </div>
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center gap-3">

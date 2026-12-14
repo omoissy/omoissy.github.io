@@ -2,6 +2,7 @@
 import { createContext, useContext, useRef, useState } from "react";
 import { roles, type Project, type RoleId } from "@/content/site";
 import { ProjectCard } from "./ProjectCard";
+import { Reveal } from "./Reveal";
 
 type Lens = "all" | RoleId;
 const LensContext = createContext<{ lens: Lens; setLens: (l: Lens) => void }>({ lens: "all", setLens: () => {} });
@@ -74,15 +75,15 @@ export function ProjectGrid({ projects, numbered = false }: { projects: Project[
   const fits = (p: Project) => lens !== "all" && p.roles.includes(lens);
   const ordered = lens === "all" ? projects : [...projects.filter(fits), ...projects.filter((p) => !fits(p))];
   return (
-    <div className="grid gap-8 md:grid-cols-2">
+    <div key={lens} className="grid gap-8 md:grid-cols-2">
       {ordered.map((p, i) => (
-        <div key={p.id} className="relative">
+        <Reveal key={p.id} className="relative" delay={(i % 2) * 0.07}>
           <ProjectCard
             p={p}
             n={numbered ? i + 1 : undefined}
             fit={fits(p) ? LABEL[lens as RoleId] : undefined}
           />
-        </div>
+        </Reveal>
       ))}
     </div>
   );

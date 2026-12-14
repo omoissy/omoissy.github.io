@@ -28,3 +28,56 @@ body { background: var(--color-paper); color: var(--color-ink); font-size: 17px;
 }
 
 .grid-bg { background-color: #f4f7f6; background-image: linear-gradient(#e3eae8 1px, transparent 1px), linear-gradient(90deg, #e3eae8 1px, transparent 1px); background-size: 44px 44px; }
+
+/* ---- Motion ----
+   One easing curve everywhere. Only opacity and transform move. All of it is off when the
+   visitor prefers reduced motion, and the hidden start states only apply when scripts run. */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+
+.card-lift { transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out); }
+a, button { -webkit-tap-highlight-color: transparent; }
+a.rounded-full, button.rounded-full { transition: transform 160ms var(--ease-out), background-color 160ms, border-color 160ms, color 160ms; }
+a.rounded-full:active, button.rounded-full:active { transform: scale(0.97); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-lift:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -14px rgba(10, 58, 63, 0.35); }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes shape-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .progress-bar { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in { animation: rise 520ms var(--ease-out) both; animation-delay: calc(var(--d, 0) * 70ms); }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .vis:not([data-in]) svg > * { opacity: 0; }
+  .vis[data-in] svg > * { animation: shape-in 420ms var(--ease-out) both; }
+  .vis[data-in] svg > :nth-child(1) { animation-delay: 40ms; }
+  .vis[data-in] svg > :nth-child(2) { animation-delay: 80ms; }
+  .vis[data-in] svg > :nth-child(3) { animation-delay: 120ms; }
+  .vis[data-in] svg > :nth-child(4) { animation-delay: 160ms; }
+  .vis[data-in] svg > :nth-child(5) { animation-delay: 200ms; }
+  .vis[data-in] svg > :nth-child(6) { animation-delay: 240ms; }
+  .vis[data-in] svg > :nth-child(7) { animation-delay: 280ms; }
+  .vis[data-in] svg > :nth-child(8) { animation-delay: 320ms; }
+  .vis[data-in] svg > :nth-child(9) { animation-delay: 360ms; }
+  .vis[data-in] svg > :nth-child(10) { animation-delay: 400ms; }
+  .vis[data-in] svg > :nth-child(11) { animation-delay: 440ms; }
+  .vis[data-in] svg > :nth-child(12) { animation-delay: 480ms; }
+  .vis[data-in] svg > :nth-child(13) { animation-delay: 520ms; }
+  .vis[data-in] svg > :nth-child(14) { animation-delay: 560ms; }
+  .vis[data-in] svg > :nth-child(15) { animation-delay: 560ms; }
+  .vis[data-in] svg > :nth-child(16) { animation-delay: 560ms; }
+  .vis[data-in] svg > :nth-child(17) { animation-delay: 560ms; }
+  .vis[data-in] svg > :nth-child(18) { animation-delay: 560ms; }
+  .vis[data-in] svg > :nth-child(19) { animation-delay: 560ms; }
+  .vis[data-in] svg > :nth-child(20) { animation-delay: 560ms; }
+  .vis[data-in] svg > :nth-child(21) { animation-delay: 560ms; }
+  .vis[data-in] svg > :nth-child(22) { animation-delay: 560ms; }
+  .vis[data-in] svg > :nth-child(23) { animation-delay: 560ms; }
+  .vis[data-in] svg > :nth-child(24) { animation-delay: 560ms; }
+}

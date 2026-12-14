@@ -5,6 +5,7 @@ import { Section } from "@/components/Section";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Problems } from "@/components/Problems";
 import { Stack } from "@/components/Stack";
+import { MotionRoot } from "@/components/MotionRoot";
 import { LabEmbed } from "@/components/LabEmbed";
 import { GithubLinks, LensProvider, ProjectGrid, RoleSwitcher } from "@/components/ProjectsView";
 import { about, alsoOnGithub, contact, flagship, moreProjects, site } from "@/content/site";
@@ -13,6 +14,7 @@ export default function Page() {
   return (
     <>
       <a href="#work" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:p-2">Skip to work</a>
+      <MotionRoot>
       <Nav />
       <main>
         <LensProvider>
@@ -70,6 +72,7 @@ export default function Page() {
         </LensProvider>
       </main>
       <footer className="border-t border-line py-8 text-center text-[15px] text-muted">© 2026 {site.name}</footer>
+      </MotionRoot>
     </>
   );
 }
