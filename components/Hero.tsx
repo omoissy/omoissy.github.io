@@ -23,7 +23,6 @@ export function Hero() {
           {site.email ? (
             <a href={"mailto:" + site.email} className="rounded-full border border-teal px-6 py-2.5 font-semibold text-teal hover:bg-tag">Email</a>
           ) : null}
-          <a href={site.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-teal px-6 py-2.5 font-semibold text-teal hover:bg-tag">LinkedIn</a>
         </div>
       </div>
     </section>
