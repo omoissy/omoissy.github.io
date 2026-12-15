@@ -33,13 +33,12 @@ export const roles: { id: "all" | RoleId; label: string; summary: string }[] = [
 ];
 
 export const site = {
-  name: "Israel Omoniyi",
+  name: "omoissy",
   initials: "IO",
   title: "Data Scientist",
   email: "israel.omoniyi.ds@gmail.com",
-  linkedin: "https://www.linkedin.com/in/omoniyi-israel",
   description:
-    "Israel Omoniyi, data scientist. Data pipelines, anomaly detection, data validation and LLM evaluation for energy operations and engineering consulting.",
+    "omoissy, data scientist. Data pipelines, anomaly detection, data validation and LLM evaluation for energy operations and engineering consulting.",
 };
 
 export const hero = {
@@ -242,13 +241,12 @@ export const stack = [
 export const about = {
   paragraphs: [
     "I'm a data scientist with 5+ years across energy operations and engineering consulting. I build data pipelines, anomaly detection, validation engines and LLM tools for the engineers and lab teams who use them.",
-    "I hold an M.S. in Data Science from George Washington University (GPA 3.95) and a B.Eng. in Chemical Engineering from Covenant University.",
+    "I hold an M.S. in Data Science from George Washington University (GPA 3.94) and a B.Eng. in Chemical Engineering from Covenant University.",
   ],
-  placeholder: "[Israel: add a personal line here]",
-  education: { label: "Education", entry: "M.S. in Data Science, The George Washington University", detail: "GPA 3.95" },
+  education: { label: "Education", entry: "M.S. in Data Science, The George Washington University", detail: "GPA 3.94" },
 };
 
 export const contact = {
   heading: "Contact",
-  blurb: "Email or LinkedIn is the fastest way to reach me.",
+  blurb: "Email is the fastest way to reach me.",
 };
