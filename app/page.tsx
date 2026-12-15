@@ -51,7 +51,6 @@ export default function Page() {
           <Section id="about" title="About">
             <div className="max-w-2xl space-y-4">
               {about.paragraphs.map((t) => <p key={t}>{t}</p>)}
-              <p className="rounded-lg border-2 border-dashed border-amber bg-[#fff8ec] px-4 py-3 font-mono text-[15px] text-[#6b4a07]">{about.placeholder}</p>
               <div className="pt-2">
                 <h3 className="text-[15px] font-semibold uppercase tracking-wide text-muted">{about.education.label}</h3>
                 <p className="mt-1 font-semibold">{about.education.entry}</p>
@@ -66,7 +65,6 @@ export default function Page() {
             {site.email ? (
               <a href={"mailto:" + site.email} className="rounded-full bg-teal px-6 py-2.5 font-semibold text-white hover:bg-teal-dark">Email {site.email}</a>
             ) : null}
-            <a href={site.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-teal px-6 py-2.5 font-semibold text-teal hover:bg-tag">LinkedIn</a>
           </div>
         </Section>
         </LensProvider>
