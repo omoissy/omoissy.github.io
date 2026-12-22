@@ -39,7 +39,7 @@ export function RoleSwitcher() {
         <div
           role="tablist"
           aria-labelledby="lens-label"
-          className="-mx-1 flex gap-2 overflow-x-auto px-1 py-1 [scrollbar-width:thin] min-[900px]:flex-wrap min-[900px]:overflow-visible"
+          className="-mx-1 flex flex-wrap gap-2 px-1 py-1"
         >
           {roles.map((r, i) => {
             const on = r.id === lens;

@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
 
+const links = [{ label: "Demos", href: "#demos" }, ...nav];
+
 export function Nav() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -23,7 +25,7 @@ export function Nav() {
           </span>
         </a>
         <div className="hidden items-center gap-1 min-[900px]:flex">
-          {nav.map((n) => (
+          {links.map((n) => (
             <a key={n.href} href={n.href} className="rounded-md px-3.5 py-1.5 text-[15px] text-ink hover:bg-tag">{n.label}</a>
           ))}
         </div>
@@ -43,7 +45,7 @@ export function Nav() {
       {open && (
         <div id="mobile-menu" className="border-t border-line bg-white px-5 pb-4 pt-1 min-[900px]:hidden">
           <ul className="flex flex-col">
-            {nav.map((n) => (
+            {links.map((n) => (
               <li key={n.href}>
                 <a href={n.href} onClick={() => setOpen(false)} className="block border-b border-line py-3 text-[17px]">{n.label}</a>
               </li>

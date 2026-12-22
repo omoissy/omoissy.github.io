@@ -250,3 +250,67 @@ export const contact = {
   heading: "Contact",
   blurb: "Email is the fastest way to reach me.",
 };
+
+// Public flagship builds with live demos. Every figure below is quoted from the
+// project's public README (see the Code link on each card).
+export type LiveDemo = {
+  id: string;
+  title: string;
+  area: string;
+  summary: string;
+  evidence: string[];
+  stack: string[];
+  demo: string;
+  code: string;
+};
+
+export const liveDemosIntro =
+  "Three public builds, each with a live demo that runs on a phone and on a desktop. The figures come from each project's README.";
+
+export const liveDemos: LiveDemo[] = [
+  {
+    id: "demo-work-queue",
+    title: "Multi-Agent Work Queue",
+    area: "Agent infrastructure",
+    summary:
+      "A seeded crash-and-replay fault-injection lab for work queues that several agents share, with leases, fencing tokens and idempotency keys. Built with the Python standard library only.",
+    evidence: [
+      "Hardened queue passed 120/120 seeded fault runs",
+      "Naive baseline passed 0/120",
+      "6 fault scenarios, 4 hard invariants",
+    ],
+    stack: ["Python stdlib", "SQLite", "Fault injection"],
+    demo: "https://omoissy.github.io/multi-agent-work-queue/",
+    code: "https://github.com/omoissy/multi-agent-work-queue",
+  },
+  {
+    id: "demo-permian",
+    title: "Permian Well Analytics",
+    area: "Oil and gas analytics engineering",
+    summary:
+      "Turns public Texas RRC District 08 production data into a tested star schema, then backtests decline curves on held-out months and measures parent-child well spacing interference.",
+    evidence: [
+      "149 horizontal single-well leases",
+      "14,852 monthly production records",
+      "40 dbt data tests",
+    ],
+    stack: ["DuckDB", "dbt", "SciPy", "Texas RRC data"],
+    demo: "https://omoissy.github.io/permian-well-analytics/",
+    code: "https://github.com/omoissy/permian-well-analytics",
+  },
+  {
+    id: "demo-grounded-rag",
+    title: "Grounded RAG Kit",
+    area: "RAG and LLM evaluation",
+    summary:
+      "Cited answers from your own documents on free open models. It says \"not enough evidence\" and flags a human review when the evidence is weak.",
+    evidence: [
+      "86% answer correctness (25/29)",
+      "100% citation accuracy",
+      "94% groundedness (NLI)",
+    ],
+    stack: ["Python", "Open models", "BM25 + dense retrieval", "NLI"],
+    demo: "https://omoissy.github.io/grounded-rag-kit/",
+    code: "https://github.com/omoissy/grounded-rag-kit",
+  },
+];

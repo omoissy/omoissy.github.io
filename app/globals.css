@@ -81,3 +81,17 @@ a.rounded-full:active, button.rounded-full:active { transform: scale(0.97); }
   .vis[data-in] svg > :nth-child(23) { animation-delay: 560ms; }
   .vis[data-in] svg > :nth-child(24) { animation-delay: 560ms; }
 }
+
+/* ---- Live demos and project index ---- */
+/* Controls that need JavaScript stay hidden when scripts are off. */
+.js-only { display: none; }
+html.js .js-only { display: inline-flex; }
+.index-chevron { transition: transform 200ms var(--ease-out); }
+#project-index[open] > summary .index-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .index-chevron { transition: none; } }
+/* A project reached from the index is outlined briefly so the landing spot is clear. */
+article:target, li:target { outline: 3px solid var(--color-amber); outline-offset: 3px; }
+/* Without JavaScript the scroll-reveal animation never runs, so show that content in place. */
+@media (scripting: none) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}

@@ -7,6 +7,8 @@ import { Problems } from "@/components/Problems";
 import { Stack } from "@/components/Stack";
 import { MotionRoot } from "@/components/MotionRoot";
 import { LabEmbed } from "@/components/LabEmbed";
+import { LiveDemos } from "@/components/LiveDemos";
+import { ProjectIndex } from "@/components/ProjectIndex";
 import { GithubLinks, LensProvider, ProjectGrid, RoleSwitcher } from "@/components/ProjectsView";
 import { about, alsoOnGithub, contact, flagship, moreProjects, site } from "@/content/site";
 
@@ -19,6 +21,8 @@ export default function Page() {
       <main>
         <LensProvider>
         <Hero />
+        <LiveDemos />
+        <ProjectIndex />
         <ArchStrip />
 
         <Section id="work" title="Systems in production" intro="Systems I built and shipped, led by a public project you can try yourself.">
